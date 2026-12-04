@@ -80,7 +80,7 @@ while [ "$#" -gt 0 ]; do
             ansible_args+=("-m")
             shift ;;
         -i|--install)
-            setup_file="setupOs.yml"
+            setup_file="setupEnv.yml"
             shift ;;
         -a|--all)
             setup_file="setup.yml"

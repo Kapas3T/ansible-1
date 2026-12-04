@@ -9,14 +9,8 @@
     regexp: '^LANG='
     line: 'LANG=fr_CH.UTF-8'
 
-- name: Download Docker and Docker Compose
-  apt:
-    name:
-      - docker.io
-      - docker-compose
-    state: present
-    update_cache: yes
-  become: true
+- include_tasks:
+    file: install-docker.yml
 
 - name: Create a docker directory.
   ansible.builtin.file:

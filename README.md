@@ -17,7 +17,7 @@ It does **not** deploy the application itself.
 
 ## What `-i` (`--install`) configures
 
-[`roles/Dashboard/tasks/setupOs.yml`](./roles/Dashboard/tasks/setupOs.yml):
+[`roles/Dashboard/tasks/setupEnv.yml`](./roles/Dashboard/tasks/setupeEnv.yml):
 
 * sets the timezone to `Europe/Zurich` and the locale to `fr_CH.UTF-8`;
 * stops and disables `lighttpd`, the local web server FullPageOS ships with;
@@ -28,6 +28,4 @@ Reboot the Pi afterwards (`ssh pi@<ip> sudo reboot`) for Chromium to pick up
 the URL.
 
 [Ansible]: https://www.ansible.com
-[suitcase]: https://github.com/epfl-si/ansible.suitcase
-[FullPageOS]: https://github.com/guysoft/FullPageOS
 [Raspberry Pi Imager]: https://www.raspberrypi.com/software/
