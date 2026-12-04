@@ -1,0 +1,6 @@
+#!/bin/sh
+
+export PYTHONPATH='/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/python-libs/lib/python3.14/site-packages:'
+export ANSIBLE_ROLES_PATH="/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/roles"
+export ANSIBLE_COLLECTIONS_PATH="/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache"
+exec "/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache"/bin/python3 "/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/python-libs/bin/ansible-pull" "$@"

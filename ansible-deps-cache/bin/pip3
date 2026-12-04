@@ -1,0 +1,15 @@
+#!/bin/sh
+
+export PATH="/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/python-libs/bin":"$PATH"
+export PYTHONPATH='/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/python-libs/lib/python3.14/site-packages:'
+export PYTHONUSERBASE="/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/python-libs"
+# We actually don't, as we install into PYTHONUSERBASE:
+export PIP_BREAK_SYSTEM_PACKAGES=1
+
+case "$1" in
+  install)
+    exec "/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/bin/python3" -m pip "$@" --user -I ;;
+  *)
+    exec "/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache/bin/python3" -m pip "$@" ;;
+esac
+

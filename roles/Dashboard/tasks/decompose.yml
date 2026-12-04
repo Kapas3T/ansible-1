@@ -1,0 +1,4 @@
+
+- name: Launch the docker compose.
+  command: cd /docker && docker compose down
+  become: true

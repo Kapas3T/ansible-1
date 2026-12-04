@@ -58,10 +58,9 @@ inventories () {
 ###########################################################################
 help(){
     printf "NAME \n %s \n\n" $0
-    printf "SYNTAX: \n ./promethesible [-args : -h, -i, --help --install] \n\nARGS: \n -h --help    : help    : Shows help menu. \n -i --install : install : Installs and sets up the environnement. \n"
 }
 
-
+###########################################################################
 
 mode=ansible-playbook
 setup_file=""
@@ -74,17 +73,17 @@ while [ "$#" -gt 0 ]; do
         --prod)
             inventory_mode="prod"
             shift ;;
-        -m) mode=ansible
+        -m|--manual) mode=ansible
             ansible_args+=("-m")
-            shift ;;
-        -rb|--relaunchbrowser)
-            setup_file="relaunchbrowser.yml"
             shift ;;
         -i|--install)
             setup_file="setupOs.yml"
             shift ;;
         -a|--all)
             setup_file="setup.yml"
+            shift ;;
+        -d|--decompose)
+            setup_file="decompose.yml"
             shift ;;
         *)
             ansible_args+=("$1")

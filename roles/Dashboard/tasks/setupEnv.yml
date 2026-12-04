@@ -2,6 +2,13 @@
   command: sudo timedatectl set-timezone Europe/Zurich
   become: true
 
+- name: Set system locale
+  become: true
+  lineinfile:
+    path: /etc/default/locale
+    regexp: '^LANG='
+    line: 'LANG=fr_CH.UTF-8'
+
 - name: Download Docker and Docker Compose
   apt:
     name:
@@ -11,24 +18,23 @@
     update_cache: yes
   become: true
 
-- name: stop default webserver
-  command: sudo systemctl stop lighttpd
+- name: Create a docker directory.
+  ansible.builtin.file:
+    path: /docker
+    state: directory
+    owner: deploy
+    group: deploy
+    mode: '0755'
+
+- name: Get all necessary files.
+  ansible.builtin.git:
+    clone: true
+    repo: https://github.com/Kapas3T/nodeExporterMonitoring.git
+    dest: /docker
+
+- name: Launch the docker compose.
+  command: cd /docker && docker compose up -d
   become: true
 
-- name: Disable default webserver
-  command: sudo systemctl disable lighttpd
-  become: true
-
-- name: Set system locale
-  become: true
-  lineinfile:
-    path: /etc/default/locale
-    regexp: '^LANG='
-    line: 'LANG=fr_CH.UTF-8'
-
-- name: Change web page # seul endroit pour changer quelle site est afficher sur la télé (l'os : fullpageOS)
-  copy:
-    dest: /boot/firmware/fullpageos.txt
-    content: |
-      https://dash.fsd.epfl.ch
-  become: true
+- include_tasks:
+    file: setupEnv.yml
