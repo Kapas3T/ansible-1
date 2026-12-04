@@ -1,0 +1,41 @@
+#!/bin/bash
+
+###########################################################################
+#Help                                                                     #
+###########################################################################
+help(){
+    printf "NAME :\n%10s%s\n\n" " " "PROMETHESIBLE"
+    printf "SYNOPSIS :\n%10s%s\n\n" " " "This is the CLI for Kapas3T's Grafana-monitoring ansible suitcase. type --help to show help."
+    printf "FORMAT :\n%10s%s\n\n" " " "./promethesible [args | -h, --prod, -m, -i, -a, -d, (all other vanilla ansible argument)]"
+    printf "CREDITS :\n%10s%s\n%10s%s\n\n" " " "KAPAS3T FREE OF USE FOR NON COMMERCIAL PURPOSES" " " "BASE CODE FROM Jch4ipas's ansible ON GITHUB https://github.com/Jch4ipas/BoardFSDash/tree/main/Ansible"
+}
+
+###########################################################################
+
+default_mode=ansible-playbook
+default_inventory=inventory.ini
+default_playbook=playbook.yaml
+
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --help)
+            help
+            exit ;;
+        *)
+            ansible_args+=("$1")
+            shift ;;
+    esac
+done
+
+printf "%*s\n\n" "$(tput cols)" "" | tr ' ' '#'
+./motd
+printf "%*s\n\n" "$(tput cols)" "" | tr ' ' '#'
+printf "\033[0;34mPISIBLE\033[0m RUNNING IN \033[1;31m%s\033[0m MODE\n\n" "$default_mode"
+
+
+case "$default_mode" in
+    ansible-playbook)
+        ansible-playbook ${default_inventory:+-i "$default_inventory"} "$default_playbook"
+        ;;
+esac
