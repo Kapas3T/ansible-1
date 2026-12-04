@@ -1,5 +1,0 @@
-#!/bin/sh
-
-export PYTHONPATH='/home/kapas3t/dev/ansi-piprom/ansible-deps-cache/python-libs/lib/python3.14/site-packages:'
-exec "/usr/bin/python3" "$@"
-
