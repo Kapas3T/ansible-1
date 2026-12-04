@@ -101,9 +101,9 @@ ensure_oc_login () {
 }
 
 suitcase_dir () {
-    # Careful not to quote '/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache', as `install.sh` will substitute it
+    # Careful not to quote '/home/kapas3t/dev/ansi-piprom/ansible-deps-cache', as `install.sh` will substitute it
     # at suitcase install time:
-    echo '/home/kapas3t/dev/TemplateSuitcase/ansible-deps-cache'
+    echo '/home/kapas3t/dev/ansi-piprom/ansible-deps-cache'
 }
 
 ensure_ansible_runtime () {
