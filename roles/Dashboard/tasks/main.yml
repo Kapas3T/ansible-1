@@ -1,3 +1,5 @@
+# "routage" pour le fichier utilisé selon l'argument de l'argument de la commande promethesible, si la variable 'setup_file' a une valeur : utiliser cette valeur, SINON utiliser 'setup.yml'
+
 - name: Inclure le bon fichier de tâches
   include_tasks: "{{ setup_file | default('setup.yml') }}"
   tags: always
