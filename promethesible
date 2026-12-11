@@ -79,7 +79,7 @@ while [ "$#" -gt 0 ]; do
         -m|--manual) mode=ansible
             ansible_args+=("-m")
             shift ;;
-        -i|--install)
+        |--install)
             setup_file="setupEnv.yml"
             shift ;;
         -a|--all)

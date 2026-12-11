@@ -1,6 +1,7 @@
 ---
 - name: My first play
   hosts: pi
+  become: true
   tasks:
     - name: Ping my hosts
       ansible.builtin.ping:
