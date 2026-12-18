@@ -1,5 +1,0 @@
-all:
-  hosts:
-    dashboard:
-      ansible_host: 128.178.116.70
-      ansible_user: root
