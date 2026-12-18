@@ -70,13 +70,18 @@
         group: root
         mode: "0755"
 
-    - name: Get all necessary files
-      ansible.builtin.git:
-        clone: true
-        repo: https://github.com/Kapas3T/nodeExporterMonitoring.git
-        dest: /docker
+    - name: Copy the compose project
+      ansible.builtin.copy:
+        src: imports/compose_project/
+        dest: "/docker/
+        owner: "kapas"
+        group: "kapas"
+        mode: preserve
+        directory_mode: "0755"
 
     - name: Launch the docker compose
       ansible.builtin.command:
         cmd: docker compose up -d
         chdir: /docker
+    
+    - name: Copy over provisioning files
